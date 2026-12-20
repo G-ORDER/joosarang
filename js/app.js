@@ -72,10 +72,13 @@ function render() {
   const prayers = list.flatMap(x => x.prayers || []).map(n => `<li>${esc(n)}</li>`).join("");
   $("prayers").innerHTML = prayers ? `<ul class="notes pray">${prayers}</ul>` : `<p class="empty">등록된 기도제목이 없습니다</p>`;
 
-  const att = { ...DEFAULT_ATTEND, ...s.attend }, max = Math.max(...Object.keys(PARTS).map(k => +att[k] || 0), 1);
-  $("att").innerHTML = `<div class="att">${Object.entries(PARTS).map(([k, n]) => `
-    <div class="row"><span>${n}</span><div class="track"><div style="width:${(+att[k] || 0) / max * 100}%"></div></div><b>${+att[k] || 0}</b></div>`).join("")}</div>
-    <div class="total"><span>예상 합계</span><b>${Object.keys(PARTS).reduce((a, k) => a + (+att[k] || 0), 0)}명</b></div>`;
+  // 파트별 전체 인원 칸 중 참석 인원만큼 색칠
+  const att = { ...MEMBERS, ...s.attend }, ks = Object.keys(PARTS), sum = o => ks.reduce((t, k) => t + (+o[k] || 0), 0);
+  $("att").innerHTML = `<div class="att">${Object.entries(PARTS).map(([k, n]) => {
+    const m = +MEMBERS[k] || 0, a = +att[k] || 0;
+    return `<div class="row"><span>${n}</span><div class="track">${Array.from({ length: Math.max(m, a) }, (_, j) => `<i class="${j < a ? "on" : ""}"></i>`).join("")}</div><b>${a}<small>/${m}</small></b></div>`;
+  }).join("")}</div>
+    <div class="total"><span>예상 참석</span><b>${sum(att)}<small> / ${sum(MEMBERS)}명</small></b></div>`;
 
   // 1년 전체: 날짜 · 절기 · 곡 · 연습 링크
   $("mlist").innerHTML = `<h3>1년 찬양 목록</h3>` + weeks.map(w => {
