@@ -51,6 +51,9 @@ function go(w) { cur = w; history.replaceState(null, "", "#w" + w.k.replaceAll("
 function render() {
   const list = songsOf(cur.k), s = list[0] || {}, se = SEASON[cur.season], multi = list.length > 1;
   const hero = $("hero");
+  const xmas = cur.k.endsWith("12-25"); // 성탄절만 크리스마스 테마
+  document.body.classList.toggle("xmas", xmas);
+  document.querySelector(".kick").textContent = xmas ? "Merry Christmas · 주사랑찬양대" : "드림의교회 주사랑찬양대";
   hero.style.setProperty("--glow", se.g);
   hero.style.setProperty("--sc", se.c);
   $("title").innerHTML = `<span>${cur.year}. ${cur.md} ${cur.day}</span>${list.length ? list.map(x => esc(x.title)).join("<br>") : "곡 미정"}`;
@@ -74,7 +77,7 @@ function render() {
 
   // 파트별 전체 인원 칸 중 참석 인원만큼 색칠
   const att = { ...MEMBERS, ...s.attend }, ks = Object.keys(PARTS), sum = o => ks.reduce((t, k) => t + (+o[k] || 0), 0);
-  $("att").innerHTML = `<div class="att">${Object.entries(PARTS).map(([k, n]) => {
+  $("att").innerHTML = `<div class="att" style="--n:${Math.max(...ks.map(k => Math.max(+MEMBERS[k] || 0, +att[k] || 0)))}">${Object.entries(PARTS).map(([k, n]) => {
     const m = +MEMBERS[k] || 0, a = +att[k] || 0;
     return `<div class="row"><span>${n}</span><div class="track">${Array.from({ length: Math.max(m, a) }, (_, j) => `<i class="${j < a ? "on" : ""}"></i>`).join("")}</div><b>${a}<small>/${m}</small></b></div>`;
   }).join("")}</div>
