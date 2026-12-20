@@ -11,7 +11,7 @@ const SEASON = {
   대림절기: { c: "#9fb0ff", en: "Advent", g: "rgba(70,70,200,.6)" }
 };
 const SPECIAL = {
-  "12-13": "대림절 셋째 주일", "12-20": "대림절 넷째 주일 (12/25 성탄절)", "12-27": "성탄 후 첫째 주일 · 송년주일",
+  "12-13": "대림절 셋째 주일", "12-20": "대림절 넷째 주일 (12/25 성탄절)", "12-25": "성탄절", "12-27": "성탄 후 첫째 주일 · 송년주일",
   "01-03": "신년주일", "01-10": "주님의 수세주일", "02-07": "산상변모주일",
   "02-14": "사순절 첫째 주일 (2/10 재의 수요일)", "02-28": "삼일절 기념주일",
   "03-21": "종려주일 · 고난주간 시작", "03-28": "부활주일",
@@ -29,12 +29,17 @@ const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = id => document.getElementById(id);
 
-const weeks = [];
-for (let d = new Date(2026, 11, 13); d.getFullYear() <= 2027; d.setDate(d.getDate() + 7)) {
-  const k = ymd(d), [start, season] = STARTS.filter(([s]) => s <= k).pop();
-  const nth = Math.floor((Date.parse(k) - Date.parse(start)) / 864e5 / 7) + 1; // 절기 시작일부터 몇째 주일
-  weeks.push({ k, md: `${d.getMonth() + 1}/${d.getDate()}`, year: d.getFullYear(), season, nth, special: SPECIAL[k.slice(5)] || "" });
-}
+// 주일 + data.js에 곡이 있는 주일 아닌 날(성탄절 등)
+const days = new Set(Object.keys(SONGS));
+for (let d = new Date(2026, 11, 13); d.getFullYear() <= 2027; d.setDate(d.getDate() + 7)) days.add(ymd(d));
+const weeks = [...days].filter(k => k >= "2026-12-13" && k <= "2027-12-31").sort().map(k => {
+  const d = new Date(k + "T00:00"), [start, season] = STARTS.filter(([s]) => s <= k).pop();
+  const nth = Math.floor((Date.parse(k) - Date.parse(start)) / 864e5 / 7) + 1; // 절기 시작일부터 몇째 주
+  const dow = "일월화수목금토"[d.getDay()];
+  return { k, md: `${d.getMonth() + 1}/${d.getDate()}`, day: dow === "일" ? "주일" : dow + "요일", year: d.getFullYear(), season, nth, special: SPECIAL[k.slice(5)] || "" };
+});
+// 한 날짜에 곡이 여러 개면 data.js에 배열로 적기
+const songsOf = k => [].concat(SONGS[k] || []);
 
 const thisWeek = () => weeks.find(w => w.k >= ymd(new Date())) || weeks[0];
 const fromHash = () => weeks.find(w => "w" + w.k.replaceAll("-", "") === location.hash.slice(1));
@@ -44,52 +49,55 @@ const LINKS = { ...PARTS, choir: "합창", live: "찬양 영상" };
 function go(w) { cur = w; history.replaceState(null, "", "#w" + w.k.replaceAll("-", "")); render(); scrollTo({ top: 0 }); }
 
 function render() {
-  const s = SONGS[cur.k] || {}, se = SEASON[cur.season], l = s.links || {};
+  const list = songsOf(cur.k), s = list[0] || {}, se = SEASON[cur.season], multi = list.length > 1;
   const hero = $("hero");
   hero.style.setProperty("--glow", se.g);
   hero.style.setProperty("--sc", se.c);
-  $("title").innerHTML = `<span>${cur.year}. ${cur.md} 주일</span>${esc(s.title || "곡 미정")}`;
-  $("meta").innerHTML = `<span class="chip">${cur.season} ${cur.nth}주</span>${esc(cur.special || se.en)}${s.composer ? "<br>" + esc(s.composer) : ""}`;
+  $("title").innerHTML = `<span>${cur.year}. ${cur.md} ${cur.day}</span>${list.length ? list.map(x => esc(x.title)).join("<br>") : "곡 미정"}`;
+  $("meta").innerHTML = `<span class="chip">${cur.season} ${cur.nth}주</span>${esc(cur.special || se.en)}${list.filter(x => x.composer).map(x => "<br>" + esc(x.composer)).join("")}`;
   const i = weeks.indexOf(cur);
   $("prev").disabled = i === 0; $("next").disabled = i === weeks.length - 1;
   $("prev").style.opacity = i === 0 ? .3 : 1; $("next").style.opacity = i === weeks.length - 1 ? .3 : 1;
 
   // 파트별 연습 링크 + 합창 + 실제 찬양 영상: 누르면 유튜브로 바로 이동
-  $("parts").innerHTML = Object.entries(LINKS).map(([k, n]) => l[k]
-    ? `<a class="${k}" href="${esc(l[k])}" target="_blank" rel="noopener">${n}<small>▶</small></a>`
-    : `<a class="${k} off" aria-disabled="true">${n}<small>준비 중</small></a>`).join("");
+  $("parts").classList.toggle("multi", multi);
+  $("parts").innerHTML = (list.length ? list : [{}]).map(x => (multi ? `<p class="sg">${esc(x.title)}</p>` : "") +
+    Object.entries(LINKS).map(([k, n]) => x.links?.[k]
+      ? `<a class="${k}" href="${esc(x.links[k])}" target="_blank" rel="noopener">${n}<small>▶</small></a>`
+      : `<a class="${k} off" aria-disabled="true">${n}<small>준비 중</small></a>`).join("")).join("");
 
-  const notes = (s.notes || []).map(n => `<li>${esc(n)}</li>`).join("");
+  const notes = list.flatMap(x => x.notes || []).map(n => `<li>${esc(n)}</li>`).join("");
   $("notes").innerHTML = notes ? `<ul class="notes">${notes}</ul>` : `<p class="empty">등록된 주의사항이 없습니다</p>`;
 
-  const tips = s.tips || [];
-  $("tips").innerHTML = tips.length ? tips.map(t => `<figure class="tip">
-      <span class="chip">${esc(PARTS[t.part] || "전체")}</span>
-      ${t.img ? `<a href="${esc(t.img)}" target="_blank"><img src="${esc(t.img)}" alt="${esc(PARTS[t.part] || "전체")} 부르는 팁" loading="lazy"></a>` : ""}
-      ${t.text ? `<figcaption>${esc(t.text)}</figcaption>` : ""}</figure>`).join("")
-    : `<p class="empty">아직 등록된 팁 사진이 없습니다</p>`;
+  const prayers = list.flatMap(x => x.prayers || []).map(n => `<li>${esc(n)}</li>`).join("");
+  $("prayers").innerHTML = prayers ? `<ul class="notes pray">${prayers}</ul>` : `<p class="empty">등록된 기도제목이 없습니다</p>`;
 
   const att = { ...DEFAULT_ATTEND, ...s.attend }, max = Math.max(...Object.keys(PARTS).map(k => +att[k] || 0), 1);
   $("att").innerHTML = `<div class="att">${Object.entries(PARTS).map(([k, n]) => `
     <div class="row"><span>${n}</span><div class="track"><div style="width:${(+att[k] || 0) / max * 100}%"></div></div><b>${+att[k] || 0}</b></div>`).join("")}</div>
     <div class="total"><span>예상 합계</span><b>${Object.keys(PARTS).reduce((a, k) => a + (+att[k] || 0), 0)}명</b></div>`;
 
-  const groups = [];
-  weeks.forEach(w => { const g = groups.at(-1); g?.season === w.season ? g.ws.push(w) : groups.push({ season: w.season, ws: [w] }); });
-  $("mlist").innerHTML = groups.map(g => `<h3><i style="--sc:${SEASON[g.season].c}"></i>${SEASON[g.season].en}</h3>
-    <p class="empty" style="margin:0 0 8px">${g.season}</p>
-    <div class="wks">${g.ws.map(w => `<button data-k="${w.k}" class="${w === cur ? "on" : ""} ${SONGS[w.k] ? "has" : ""}"><b>${w.year < 2027 ? "'26 " : ""}${w.md}</b>${esc(SONGS[w.k]?.title || w.special || "곡 미정")}</button>`).join("")}</div>`).join("");
+  // 1년 전체: 날짜 · 절기 · 곡 · 연습 링크
+  $("mlist").innerHTML = `<h3>1년 찬양 목록</h3>` + weeks.map(w => {
+    const wsl = songsOf(w.k), many = wsl.length > 1;
+    const chips = wsl.flatMap(x => Object.entries(LINKS).filter(([k]) => x.links?.[k]).map(([k, n]) => `<a class="${k}" href="${esc(x.links[k])}" target="_blank" rel="noopener">${many ? esc(x.title) + " " : ""}${n}</a>`)).join("");
+    return `<div class="yr ${w === cur ? "on" : ""}">
+      <button data-k="${w.k}"><b>${w.year < 2027 ? "'26 " : ""}${w.md}${w.day === "주일" ? "" : `<small> (${w.day[0]})</small>`}</b>
+        <span class="se"><i style="--sc:${SEASON[w.season].c}"></i>${w.special || `${w.season} ${w.nth}주`}</span>
+        <span class="ti">${wsl.length ? wsl.map(x => esc(x.title)).join(" · ") : "곡 미정"}</span></button>
+      ${chips ? `<div class="lk">${chips}</div>` : ""}</div>`;
+  }).join("");
 }
 
 $("prev").onclick = () => { const i = weeks.indexOf(cur); if (i > 0) go(weeks[i - 1]); };
 $("next").onclick = () => { const i = weeks.indexOf(cur); if (i < weeks.length - 1) go(weeks[i + 1]); };
 $("today").onclick = () => go(thisWeek());
-$("open").onclick = () => { $("menu").classList.add("open"); document.querySelector(".wks .on")?.scrollIntoView({ block: "center" }); };
+$("open").onclick = () => { $("menu").classList.add("open"); document.querySelector(".yr.on")?.scrollIntoView({ block: "center" }); };
 $("close").onclick = () => $("menu").classList.remove("open");
 $("mlist").onclick = e => { const b = e.target.closest("button"); if (b) { $("menu").classList.remove("open"); go(weeks.find(w => w.k === b.dataset.k)); } };
 addEventListener("keydown", e => { if (e.key === "Escape") $("menu").classList.remove("open"); });
 addEventListener("hashchange", () => { const w = fromHash(); if (w && w !== cur) { cur = w; render(); } });
-addEventListener("claude:export", e => e.detail.setRows("#mlist", weeks.map(w => ({ 날짜: w.k, 절기: `${w.season} ${w.nth}주`, 주일: w.special, 곡: SONGS[w.k]?.title || "곡 미정" }))));
+addEventListener("claude:export", e => e.detail.setRows("#mlist", weeks.map(w => ({ 날짜: w.k, 절기: `${w.season} ${w.nth}주`, 주일: w.special, 곡: songsOf(w.k).map(x => x.title).join(" · ") || "곡 미정" }))));
 
 render();
 }
