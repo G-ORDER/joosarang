@@ -2,7 +2,7 @@
    날짜 키: 그 주일 날짜 "YYYY-MM-DD"
    links : 파트별 연습 링크 S 소프라노 · A 알토 · T 테너 · B 베이스
            choir 합창 링크 · live 우리 찬양대 실제 찬양 영상
-   notes : 찬양대 전체 주의점
+   notes : 공지사항 (Notice)
    prayers: 기도제목 ["기도제목1", "기도제목2"]
    attend: 그 주만 인원이 다르면 적기 (없으면 DEFAULT_ATTEND)
    주일이 아닌 날(성탄절 등)도 날짜만 적으면 목록에 들어갑니다.
@@ -22,7 +22,7 @@ const SONGS = {
     title: "오소서, 임마누엘",
     composer: "크리스마스 칸타타 「크리스마스를 노래하자」 02 · 빛나라",
     links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/A9u8gDB0Dtc", live: "" },
-    notes: [],
+    notes: ["성탄조끼 꼭 가져오기", "연습은 부르기"],
     prayers: []
   },
   "2026-12-25": [
@@ -30,7 +30,7 @@ const SONGS = {
       title: "베들레헴",
       composer: "크리스마스 칸타타 「크리스마스를 노래하자」 07 · 빛나라",
       links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/QTcNUQdjaII", live: "" },
-      notes: [],
+      notes: ["성탄조끼 꼭 가져오기", "연습은 부르기"],
       prayers: []
     },
     {
