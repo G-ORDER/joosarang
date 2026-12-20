@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주사랑찬양대 2027</title>
+<meta name="claude:search" content="교회 찬양대의 2027년 주일별 찬양 연습 페이지입니다. 주일마다 곡명과 교회력 절기, 소프라노·알토·테너·베이스 파트별 연습 영상과 악보, 연습 주의사항, 파트별 예상 참석 인원을 휴대폰에서 봅니다. 어두운 무대 조명 배경에 굵은 대문자 제목과 전체 화면 메뉴로 된 모바일 화면입니다.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bar">
+  <button class="ring" id="open" aria-label="주일 목록 열기"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  <div class="logo">Dream's Church</div>
+  <button class="ring" id="today" aria-label="이번 주로 이동"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></button>
+</div>
+
+<header class="hero" id="hero">
+  <div class="beam"></div><div class="beam"></div><div class="beam"></div>
+  <p class="kick">드림의교회 주사랑찬양대</p>
+  <h1 id="title"></h1>
+  <p class="meta" id="meta"></p>
+  <div class="step"><button id="prev">‹ 지난 주일</button><button id="next">다음 주일 ›</button></div>
+</header>
+
+<nav class="parts" id="parts" aria-label="연습 링크"></nav>
+
+<main>
+  <section><h2>Check<small>연습할 때 주의할 점</small></h2><div id="notes"></div></section>
+  <section><h2>Tips<small>파트별 부르는 팁</small></h2><div id="tips"></div></section>
+  <section><h2>Members<small>파트별 예상 참석 인원</small></h2><div id="att"></div></section>
+</main>
+<footer>드림의교회 주사랑찬양대 · 2026.12 ~ 2027 교회력 기준 (2027 부활절 3/28)</footer>
+
+<div class="menu" id="menu" role="dialog" aria-label="주일 목록">
+  <button class="ring x" id="close" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+  <div id="mlist"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
