@@ -4,11 +4,11 @@
            choir 합창 링크 · live 우리 찬양대 실제 찬양 영상
    notes : 공지사항 (Notice)
    prayers: 기도제목 ["기도제목1", "기도제목2"]
-   attend: 그 주만 인원이 다르면 적기 (없으면 DEFAULT_ATTEND)
+   attend: 그 주 예상 참석 인원 { S: 5, A: 4, T: 1, B: 2 } (없으면 전원 참석)
    주일이 아닌 날(성탄절 등)도 날짜만 적으면 목록에 들어갑니다.
    한 날짜에 여러 곡이면 [ {곡1}, {곡2} ] 처럼 대괄호로 묶기
 */
-const DEFAULT_ATTEND = { S: 7, A: 6, T: 1, B: 3 }; // 전체 17명
+const MEMBERS = { S: 7, A: 6, T: 1, B: 3 }; // 파트별 전체 인원 (17명)
 
 const SONGS = {
   "2026-12-13": {
