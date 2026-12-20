@@ -87,13 +87,24 @@ function render() {
   $("mlist").innerHTML = `<h3>1년 찬양 목록</h3>` + weeks.map(w => {
     const wsl = songsOf(w.k), many = wsl.length > 1;
     const chips = wsl.flatMap(x => Object.entries(LINKS).filter(([k]) => x.links?.[k]).map(([k, n]) => `<a class="${k}" href="${esc(x.links[k])}" target="_blank" rel="noopener">${many ? esc(x.title) + " " : ""}${n}</a>`)).join("");
-    return `<div class="yr ${w === cur ? "on" : ""}">
+    const q = [w.k, w.k.replaceAll("-", ""), w.md, `${+w.k.slice(5, 7)}월${+w.k.slice(8)}일`, w.day, w.season, w.special, ...wsl.map(x => x.title)].map(f => f.replace(/\s/g, "")).join("|").toLowerCase(); // 항목끼리 안 붙게 | 로 구분
+    return `<div class="yr ${w === cur ? "on" : ""}" data-q="${esc(q)}">
       <button data-k="${w.k}"><b>${w.year < 2027 ? "'26 " : ""}${w.md}${w.day === "주일" ? "" : `<small> (${w.day[0]})</small>`}</b>
         <span class="se"><i style="--sc:${SEASON[w.season].c}"></i>${w.special || `${w.season} ${w.nth}주`}</span>
         <span class="ti">${wsl.length ? wsl.map(x => esc(x.title)).join(" · ") : "곡 미정"}</span></button>
       ${chips ? `<div class="lk">${chips}</div>` : ""}</div>`;
   }).join("");
+  filter();
 }
+
+// 전체 목록 검색: 제목 · 날짜 · 절기 (띄어쓰기 무시)
+function filter() {
+  const q = $("q").value.replace(/\s/g, "").toLowerCase();
+  let n = 0;
+  document.querySelectorAll(".yr").forEach(r => { r.hidden = !!q && !r.dataset.q.includes(q); n += !r.hidden; });
+  $("none").hidden = n > 0;
+}
+$("q").oninput = () => { filter(); $("menu").scrollTop = 0; };
 
 $("prev").onclick = () => { const i = weeks.indexOf(cur); if (i > 0) go(weeks[i - 1]); };
 $("next").onclick = () => { const i = weeks.indexOf(cur); if (i < weeks.length - 1) go(weeks[i + 1]); };
