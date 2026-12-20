@@ -23,7 +23,8 @@ const SONGS = {
     composer: "크리스마스 칸타타 「크리스마스를 노래하자」 02 · 빛나라",
     links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/A9u8gDB0Dtc", live: "" },
     notes: ["성탄조끼 꼭 가져오기", "연습은 부르기", "27일 성가대 회식"],
-    prayers: []
+    prayers: [],
+    attend: { S: 2, A: 2, T: 1, B: 1 }
   },
   "2026-12-25": [
     {
