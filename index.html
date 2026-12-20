@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>주사랑찬양대 성가곡</title>
 <meta name="claude:search" content="교회 찬양대의 2027년 주일별 찬양 연습 페이지입니다. 주일마다 곡명과 교회력 절기, 소프라노·알토·테너·베이스 파트별 연습 영상과 악보, 연습 주의사항, 파트별 예상 참석 인원을 휴대폰에서 봅니다. 어두운 무대 조명 배경에 굵은 대문자 제목과 전체 화면 메뉴로 된 모바일 화면입니다.">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <div class="bar">
@@ -34,10 +34,12 @@
 
 <div class="menu" id="menu" role="dialog" aria-label="주일 목록">
   <button class="ring x" id="close" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="제목 · 날짜 · 절기 검색" aria-label="제목, 날짜, 절기 검색" autocomplete="off"></label>
   <div id="mlist"></div>
+  <p class="empty" id="none" hidden>검색 결과가 없습니다</p>
 </div>
 
-<script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
