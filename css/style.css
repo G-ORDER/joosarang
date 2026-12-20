@@ -66,7 +66,7 @@ ul.notes{margin:0;padding:0;list-style:none}
 .att{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:4.5em 1fr 3.4em;align-items:center;gap:10px;font-size:15px}
 .track{display:flex;gap:4px;height:16px}
-.track i{flex:1;border-radius:4px;background:#262833}
+.track i{flex:none;width:calc((100% - (var(--n) - 1) * 4px) / var(--n));border-radius:4px;background:#262833} /* 모든 칸 같은 크기 */
 .track i.on{background:var(--acc)}
 .row b{text-align:right;font:900 18px A2Z,sans-serif}
 .row b small,.total b small{font-size:13px;font-weight:400;color:var(--mute)}
@@ -94,3 +94,16 @@ footer{padding:30px 16px 50px;text-align:center;color:var(--mute);font-size:12px
 @media (prefers-reduced-motion:no-preference){.hero h1,.meta{animation:up .5s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
 
 .pray li::before{background:var(--acc)}
+
+/* 성탄절(12/25) 크리스마스 테마 */
+body.xmas{--acc:#f6c453}
+.xmas .hero{background:
+   radial-gradient(70% 55% at 10% 0%,rgba(225,30,55,.85),transparent 70%),
+   radial-gradient(65% 55% at 92% 8%,rgba(30,170,90,.8),transparent 70%),
+   radial-gradient(80% 50% at 50% 100%,rgba(246,196,83,.45),transparent 70%),
+   linear-gradient(#170a0e,#07080c)}
+.xmas .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-size:120px 120px;
+  background-image:radial-gradient(3px 3px at 20% 30%,#fff 50%,transparent),radial-gradient(2px 2px at 70% 15%,#fff 50%,transparent),radial-gradient(3.5px 3.5px at 45% 65%,#fff 50%,transparent),radial-gradient(2px 2px at 85% 55%,#fff 50%,transparent),radial-gradient(3px 3px at 10% 85%,#fff 50%,transparent),radial-gradient(2px 2px at 60% 90%,#fff 50%,transparent)}
+.xmas .hero>*{z-index:1}
+.xmas .parts .live{background:#c8102e;border-color:#c8102e}
+@media (prefers-reduced-motion:no-preference){.xmas .hero::after{animation:snow 14s linear infinite}@keyframes snow{to{background-position:0 120px}}}
