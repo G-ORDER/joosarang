@@ -23,7 +23,7 @@ a{color:inherit}
 .logo{font:900 19px/1 A2Z,sans-serif;letter-spacing:-1px}
 
 /* 무대 히어로 */
-.hero{position:relative;min-height:74svh;padding:110px 22px 28px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+.hero{position:relative;min-height:62svh;padding:96px 22px 32px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
   background:
    radial-gradient(60% 45% at 18% 0%,rgba(110,140,255,.55),transparent 70%),
    radial-gradient(50% 40% at 85% 4%,rgba(185,242,74,.35),transparent 70%),
