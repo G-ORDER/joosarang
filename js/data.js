@@ -22,7 +22,7 @@ const SONGS = {
     title: "오소서, 임마누엘",
     composer: "크리스마스 칸타타 「크리스마스를 노래하자」 02 · 빛나라",
     links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/A9u8gDB0Dtc", live: "" },
-    notes: ["성탄조끼 꼭 가져오기", "연습은 부르기"],
+    notes: ["성탄조끼 꼭 가져오기", "연습은 부르기", "27일 성가대 회식"],
     prayers: []
   },
   "2026-12-25": [
@@ -30,7 +30,7 @@ const SONGS = {
       title: "베들레헴",
       composer: "크리스마스 칸타타 「크리스마스를 노래하자」 07 · 빛나라",
       links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/QTcNUQdjaII", live: "" },
-      notes: ["성탄조끼 꼭 가져오기", "연습은 부르기"],
+      notes: ["성탄조끼 꼭 가져오기", "연습은 부르기", "27일 성가대 회식"],
       prayers: []
     },
     {
