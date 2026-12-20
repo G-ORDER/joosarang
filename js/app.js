@@ -43,7 +43,7 @@ const songsOf = k => [].concat(SONGS[k] || []);
 
 const thisWeek = () => weeks.find(w => w.k >= ymd(new Date())) || weeks[0];
 const fromHash = () => weeks.find(w => "w" + w.k.replaceAll("-", "") === location.hash.slice(1));
-let cur = fromHash() || thisWeek();
+let cur = fromHash(); if (!cur || cur.k < thisWeek().k) cur = thisWeek(); // 지난 주 링크로 열면 다가올 주로
 const LINKS = { ...PARTS, choir: "합창", live: "찬양 영상" };
 
 function go(w) { cur = w; history.replaceState(null, "", "#w" + w.k.replaceAll("-", "")); render(); scrollTo({ top: 0 }); }
