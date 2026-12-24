@@ -69,7 +69,7 @@ function render() {
       ? `<a class="${k}" href="${esc(x.links[k])}" target="_blank" rel="noopener">${n}<small>▶</small></a>`
       : `<a class="${k} off" aria-disabled="true">${n}<small>준비 중</small></a>`).join("")).join("");
 
-  const notes = list.flatMap(x => x.notes || []).map(n => `<li>${esc(n)}</li>`).join("");
+  const notes = [...list.flatMap(x => x.notes || []), ...NOTICE].map(n => `<li>${esc(n)}</li>`).join("");
   $("notes").innerHTML = notes ? `<ul class="notes">${notes}</ul>` : `<p class="empty">등록된 주의사항이 없습니다</p>`;
 
   const prayers = list.flatMap(x => x.prayers || []).map(n => `<li>${esc(n)}</li>`).join("");
