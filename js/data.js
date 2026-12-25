@@ -31,14 +31,14 @@ const SONGS = {
     {
       title: "베들레헴",
       composer: "크리스마스 칸타타 「크리스마스를 노래하자」 07 · 빛나라",
-      links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/QTcNUQdjaII", live: "" },
+      links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/QTcNUQdjaII", live: "https://youtu.be/9Fbo9jH2BOU" },
       notes: ["9:40까지 오기 (9:30에 와서 간식 먹기)", "성탄조끼 꼭 가져오기", "27일 성가대 회식", "27일 회식 메뉴 선택하기 (카톡 투표)"],
       prayers: []
     },
     {
       title: "큰 기쁨의 소식",
       composer: "중앙성가 22집",
-      links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/KhTp-RFiyrU", live: "" },
+      links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/KhTp-RFiyrU", live: "https://youtu.be/9Fbo9jH2BOU" },
       notes: [],
       prayers: []
     }
