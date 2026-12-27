@@ -49,5 +49,19 @@ const SONGS = {
     links: { S: "https://youtu.be/K2hIDHpAP1Y", A: "https://youtu.be/9IwxusRiLLY", T: "https://youtu.be/E_V1xIVv_EE", B: "https://youtu.be/nbW3wJQPvPc", choir: "https://youtu.be/GuZ61UFm5JI", live: "" },
     notes: ["성가대 회식 (장소: 탕미옥)", "김동혁, 김다희 웰컴", "여경환 성가대 참석 어려움 (진우 둥이아이), 커피 가능"],
     prayers: []
+  },
+  "2027-01-03": {
+    title: "묘한 세상주시고",
+    composer: "arr. M. Hayes",
+    links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/PWU0ZG20xNg", live: "" },
+    notes: [],
+    prayers: []
+  },
+  "2027-01-10": {
+    title: "새 노래로 주님을 찬양하라",
+    composer: "이기경",
+    links: { S: "", A: "", T: "", B: "", choir: "https://youtu.be/eYx5HRw7NI4", live: "" },
+    notes: [],
+    prayers: []
   }
 };
